@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 | AI Product & Operations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf8f5;
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --card-border: rgba(230, 220, 215, 0.6);
+            --primary-accent: #ff9a8b;
+            --secondary-accent: #ff6a88;
+            --soft-purple: #e0c3fc;
+            --soft-green: #d4fc79;
+            --text-main: #2d3748;
+            --text-sub: #718096;
+            --shadow: 0 10px 30px rgba(220, 200, 195, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* 柔暖渐变动态背景 */
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+
+        .blob-1 {
+            position: absolute;
+            top: -10%;
+            left: 10%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, var(--soft-purple), transparent 70%);
+            animation: float 14s infinite alternate ease-in-out;
+        }
+
+        .blob-2 {
+            position: absolute;
+            bottom: 5%;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #ffecd2, transparent 70%);
+            animation: float 18s infinite alternate-reverse ease-in-out;
+        }
+
+        .blob-3 {
+            position: absolute;
+            top: 40%;
+            left: 45%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #fcb69f, transparent 70%);
+            animation: float 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.08); }
+        }
+
+        /* 动态小装饰：闪烁星星 */
+        .sparkle {
+            position: absolute;
+            font-size: 1.2rem;
+            animation: sparkle-anim 3s infinite ease-in-out;
+            user-select: none;
+        }
+
+        @keyframes sparkle-anim {
+            0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+        }
+
+        /* 布局容器 */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            position: relative;
+        }
+
+        /* Hero 区块 */
+        .hero {
+            padding: 3rem 0 2rem;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 1.1rem;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e8637c;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(232, 99, 124, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 1.2rem;
+            color: #1a202c;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(120deg, #ff9a8b 0%, #ff6a88 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-sub);
+            max-width: 620px;
+            font-weight: 400;
+        }
+
+        /* 卡片容器 */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(210, 185, 180, 0.4);
+            border-color: rgba(255, 180, 170, 0.5);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* 标签 */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: #ffffff;
+            border: 1px solid rgba(220, 200, 195, 0.5);
+            padding: 0.4rem 0.95rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #4a5568;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        /* 项目展示区 */
+        .project-preview {
+            width: 100%;
+            height: 230px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 18px;
+            margin: 1.2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #744210;
+            font-size: 0.95rem;
+            font-weight: 500;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.6);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.75rem 1.7rem;
+            background: linear-gradient(135deg, #ff9a8b, #ff6a88);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(255, 106, 136, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 22px rgba(255, 106, 136, 0.45);
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 2.5rem 0 1rem;
+            color: var(--text-sub);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.1rem; }
+            .container { padding: 1.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-blobs">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- 装饰小闪烁星星 -->
+        <span class="sparkle" style="top: 40px; right: 20px;">✨</span>
+        <span class="sparkle" style="top: 260px; left: -10px; animation-delay: 1s;">🌸</span>
+        <span class="sparkle" style="bottom: 120px; right: 10px; animation-delay: 1.5s;">🌟</span>
+
+        <!-- Hero 区域 -->
+        <header class="hero">
+            <div class="badge">
+                <span>✨</span> AI PRODUCT & OPERATIONS
+            </div>
+            <h1>探索 AI 落地可能，<br><span class="highlight">用温柔与灵动赋予技术温度。</span></h1>
+            <p>你好！我是 [你的名字]。专注 AI 产品实践与用户体验增长，善于捕捉真实需求，用细腻的视角打造有温度的交互体验。</p>
+        </header>
+
+        <!-- 关于我 -->
+        <section class="glass-card">
+            <h2 class="section-title">💡 核心技能与视角</h2>
+            <p style="color: var(--text-sub);">兼具前沿 AI 项目落地执行力与审美品味，致力于用敏锐的运营思维推动产品增长。</p>
+            <div class="tags">
+                <span class="tag">🌷 AI 产品规划</span>
+                <span class="tag">🎀 内容与增长运营</span>
+                <span class="tag">🎨 视觉审美与交互</span>
+                <span class="tag">💬 用户洞察</span>
+                <span class="tag">🚀 项目落地</span>
+            </div>
+        </section>
+
+        <!-- AI 项目展示区 -->
+        <section class="glass-card">
+            <h2 class="section-title">🍓 孵化中 / 成果展示：[AI项目名称]</h2>
+            <p style="color: var(--text-sub);">一款致力于提升用户体验的 AI 工具实践案例。</p>
+
+            <!-- 预留的项目图片/演示区域 -->
+            <div class="project-preview">
+                📸 [在这里放置你的 AI 产品截图、GIF 演示图或海报]
+            </div>
+
+            <p style="color: var(--text-sub); margin-bottom: 1.5rem;">
+                项目亮点：融合前沿大模型能力，经过精准的运营定位与视觉设计，打造流畅、亲切的用户交互链路。
+            </p>
+
+            <a href="https://your-product-link.com" target="_blank" class="btn-primary">
+                体验 AI 项目成果 ↗
+            </a>
+        </section>
+
+        <!-- 页脚 / 联系方式 -->
+        <footer>
+            <p>© 2026 [你的名字] · Made with warm hearts and AI 🤍</p>
+            <p style="margin-top: 0.4rem; font-size: 0.82rem;">Email: your-email@example.com</p>
+        </footer>
+    </div>
+
+</body>
+</html>
